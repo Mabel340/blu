@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>BluPrint Afrique Holdings (Pty) Ltd</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BluPrint Afrique Holdings (Pty) Ltd – Construction, industrial cleaning, supplies and engineering components across government sectors and the mining industry." />
+  <meta name="keywords" content="BluPrint Afrique, construction, industrial cleaning, supplies, electrical components, mechanical components, ventilation engineering, Thabazimbi, Limpopo" />
+  <link rel="icon" href="img/favicon-16x16.png" type="image/x-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons ONLY -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Vendor CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" rel="stylesheet">
+
+  <!-- Bootstrap core -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Inline CSS (Blue palette & tweaks) -->
+  <style>
+    :root{
+      --primary:#1f6feb;          /* bright blue */
+      --secondary:#0a1a4f;        /* deep navy */
+      --accent:#4ea8de;           /* light sky blue */
+      --light:#ffffff;
+      --dark:#0f1220;
+    }
+
+    body{
+      font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,'Noto Sans','Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol',sans-serif;
+      color:#222;
+    }
+
+    .top-bar,.footer{ background-color:var(--secondary)!important; color:var(--light); }
+    .bg-primary{ background-color:var(--primary)!important; }
+    .bg-secondary{ background-color:var(--secondary)!important; }
+    .bg-accent{ background-color:var(--accent)!important; }
+    .bg-light{ background-color:var(--light)!important; }
+    .text-primary{ color:var(--primary)!important; }
+    .text-secondary{ color:var(--secondary)!important; }
+    .text-accent{ color:var(--accent)!important; }
+    .text-light{ color:var(--light)!important; }
+    .btn-primary{ color:#fff!important;background-color:var(--primary)!important;border-color:var(--primary)!important; }
+    .btn-secondary{ color:#fff!important;background-color:var(--secondary)!important;border-color:var(--secondary)!important; }
+    .btn-accent{ color:#0b1a13!important;background-color:var(--accent)!important;border-color:var(--accent)!important; }
+    .navbar-light .navbar-nav .nav-link:hover,
+    .navbar-light .navbar-nav .nav-link.active{ color:var(--primary)!important; }
+    .header-carousel .owl-nav .owl-prev,
+    .header-carousel .owl-nav .owl-next{ color:#fff;border-color:#fff; }
+    .header-carousel .owl-nav .owl-prev:hover,
+    .header-carousel .owl-nav .owl-next:hover{ background:var(--primary);border-color:var(--primary); }
+    .overlay-dark{ background:rgba(0,0,0,.4); }
+    .logo img{ max-height:54px; }
+    .rotate-90{ transform:rotate(-90deg); }
+    .back-to-top{ position:fixed;right:15px;bottom:15px;z-index:99; }
+    .card .btn{ border-radius:999px; }
+
+    /* Equal team images */
+    .team-photo{
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      object-position:50% 20%;
+      display:block;
+    }
+
+    /* Service cards: equal height + blue backgrounds */
+    .service-card{
+      border-radius:16px;
+      box-shadow:0 10px 24px rgba(0,0,0,.12);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-start;
+      height:100%;
+      width:100%;
+      color:#fff; /* default text white on blue */
+    }
+    .service-card h4{ color:#fff; }
+    .service-card p{ color:rgba(255,255,255,0.92); }
+    .service-card i{ line-height:1; color:#fff !important; }
+
+    /* Different shades of blue per card (1..6) */
+    .service-carousel .service-card:nth-child(1){
+      background:linear-gradient(135deg, #1f6feb 0%, #1140a3 100%);
+    }
+    .service-carousel .service-card:nth-child(2){
+      background:linear-gradient(135deg, #2a7de9 0%, #1556c0 100%);
+    }
+    .service-carousel .service-card:nth-child(3){
+      background:linear-gradient(135deg, #4ea8de 0%, #2e7cc8 100%);
+    }
+    .service-carousel .service-card:nth-child(4){
+      background:linear-gradient(135deg, #3f8ae0 0%, #1e66cc 100%);
+    }
+    .service-carousel .service-card:nth-child(5){
+      background:linear-gradient(135deg, #2680eb 0%, #1b5fd3 100%);
+    }
+    .service-carousel .service-card:nth-child(6){
+      background:linear-gradient(135deg, #0a1a4f 0%, #15306a 100%);
+    }
+
+    /* Make Owl items stretch to the same height */
+    .service-carousel .owl-stage{
+      display:flex;
+    }
+    .service-carousel .owl-item{
+      display:flex;
+      height:auto;
+    }
+
+    /* Clients marquee */
+    .clients-strip{
+      overflow:hidden;
+      border-top:1px solid rgba(0,0,0,.06);
+      border-bottom:1px solid rgba(0,0,0,.06);
+      background:#fff;
+    }
+    .clients-track{
+      display:flex;
+      gap:48px;
+      align-items:center;
+      animation:scroll-left 35s linear infinite;
+      padding:16px 0;
+      will-change:transform;
+    }
+    .clients-track img{
+      height:48px;
+      width:auto;
+      object-fit:contain;
+      filter:grayscale(100%);
+      opacity:.85;
+      transition:filter .2s ease, opacity .2s ease;
+    }
+    .clients-track img:hover{ filter:none; opacity:1; }
+    @keyframes scroll-left{
+      0%{ transform:translateX(0); }
+      100%{ transform:translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .clients-track{ animation:none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Bar -->
+  <div class="container-fluid bg-light d-none d-lg-block">
+    <div class="row align-items-center top-bar py-2 px-3">
+      <div class="col-lg-4 col-md-12 text-center text-lg-start">
+        <a href="#home" class="navbar-brand m-0 p-0"></a>
+      </div>
+      <div class="col-lg-8 col-md-12 text-end">
+        <div class="h-100 d-inline-flex align-items-center me-4">
+          <i class="bi bi-geo-alt text-primary me-2"></i>
+          <p class="m-0">Thabazimbi, Limpopo, 0380</p>
+        </div>
+        <div class="h-100 d-inline-flex align-items-center me-4">
+          <i class="bi bi-envelope-open text-primary me-2"></i>
+          <p class="m-0">admin@bluprintafriqueholdings.co.za</p>
+        </div>
+        <div class="h-100 d-inline-flex align-items-center">
+          <i class="bi bi-telephone text-primary me-2"></i>
+          <p class="m-0">073 755 2038</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="container-fluid nav-bar bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-white p-3 py-lg-0 px-lg-4">
+      <a href="#home" class="navbar-brand d-flex align-items-center m-0 p-0">
+        <div class="logo">
+          <img src="logo.png" alt="BluPrint Afrique Holdings Logo" />
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="bi bi-list"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav me-auto">
+          <a href="#home" class="nav-item nav-link active">Home</a>
+          <a href="#about" class="nav-item nav-link">About</a>
+          <a href="#services" class="nav-item nav-link">Services</a>
+          <a href="#team" class="nav-item nav-link">Team</a>
+          <a href="#contact" class="nav-item nav-link">Contact</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <div id="home" class="container-fluid p-0 mb-5">
+    <div class="owl-carousel header-carousel position-relative">
+      <div class="owl-carousel-item position-relative">
+        <img class="img-fluid" src="R.jpeg" alt="Industrial Solutions" style="height:520px;object-fit:cover;width:100%;">
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center overlay-dark">
+          <div class="container">
+            <div class="row justify-content-start">
+              <div class="col-10 col-lg-8">
+                <h5 class="text-white text-uppercase mb-3 animate__animated animate__slideInDown">Construction • Industrial Cleaning • Engineering Components</h5>
+                <h1 class="display-3 text-white animate__animated animate__slideInDown mb-4">Practical Supply & Services</h1>
+                <a href="#services" class="btn btn-primary py-md-3 px-md-5 me-3 animate__animated animate__fadeInLeft">Our Services</a>
+                <a href="#contact" class="btn btn-secondary py-md-3 px-md-5 animate__animated animate__fadeInRight">Get in Touch</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="owl-carousel-item position-relative">
+        <img class="img-fluid" src="1AdobeStock_245613396-1.jpg" alt="Mining & Plant" style="height:520px;object-fit:cover;width:100%;">
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center overlay-dark">
+          <div class="container">
+            <div class="row justify-content-start">
+              <div class="col-10 col-lg-8">
+                <h5 class="text-white text-uppercase mb-3 animate__animated animate__slideInDown">Quality • Integrity • Commitment</h5>
+                <h1 class="display-3 text-white animate__animated animate__slideInDown mb-4">Government & Mining Specialists</h1>
+                <a href="#about" class="btn btn-primary py-md-3 px-md-5 me-3 animate__animated animate__fadeInLeft">About BluPrint</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Us -->
+  <div id="about" class="container-fluid py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6">
+          <h6 class="text-secondary text-uppercase">About Us</h6>
+          <h1 class="mb-4">A Trusted, Black-Owned Industrial Partner</h1>
+          <p class="mb-3">
+            BluPrint Afrique Holdings (Pty) Ltd is a 100% black-owned company specializing in
+            <strong>construction</strong> (both general building &amp; civil construction),
+            <strong>industrial cleaning</strong>, and <strong>supplies</strong> with
+            <strong>electrical, mechanical &amp; ventilation engineering components</strong>
+            for government sectors and the mining industry.
+          </p>
+          <div class="row pt-2">
+            <div class="col-sm-6">
+              <p class="fw-medium"><i class="bi bi-check2-circle text-secondary me-2"></i>Accountability & Integrity</p>
+              <p class="fw-medium"><i class="bi bi-check2-circle text-secondary me-2"></i>Professionalism & Consistency</p>
+            </div>
+            <div class="col-sm-6">
+              <p class="fw-medium"><i class="bi bi-check2-circle text-secondary me-2"></i>Honesty & Transparency</p>
+              <p class="fw-medium"><i class="bi bi-check2-circle text-secondary me-2"></i>Community Impact</p>
+            </div>
+          </div>
+          <div class="bg-primary d-flex align-items-center p-4 mt-4 rounded-3 text-white">
+            <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-white rounded-circle" style="width:60px;height:60px;">
+              <i class="bi bi-telephone-outbound-fill fs-3 text-primary"></i>
+            </div>
+            <div class="ms-3">
+              <p class="fs-5 fw-medium mb-2 text-white">Contact Us</p>
+              <h3 class="m-0">073 755 2038  </h3>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 pt-4" style="min-height:520px;">
+          <div class="position-relative h-100">
+            <img class="position-absolute img-fluid w-100 h-100" src="IMG-20250918-WA0028.jpg" style="object-fit:cover;padding:0 0 50px 100px;" alt="About BluPrint">
+            <img class="position-absolute start-0 bottom-0 img-fluid bg-white pt-2 pe-2 w-50 h-50" src="IMG-20250918-WA0022.jpg" style="object-fit:cover;" alt="On-site team">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <div id="services" class="container-fluid py-5">
+    <div class="row g-0">
+      <div class="col-lg-3 d-none d-lg-flex">
+        <div class="d-flex align-items-center justify-content-center bg-primary w-100 h-100">
+          <h1 class="display-3 text-white m-0 rotate-90">Our Services</h1>
+        </div>
+      </div>
+      <div class="col-md-12 col-lg-9">
+        <div class="ms-lg-5 ps-lg-5">
+          <div class="text-center text-lg-start">
+            <h1 class="mb-5">What We Do</h1>
+          </div>
+          <div class="owl-carousel service-carousel position-relative">
+
+            <div class="p-4 service-card text-center">
+              <i class="bi bi-building-gear display-4 mb-3"></i>
+              <h4 class="mb-3">Construction</h4>
+              <p>General building &amp; civil construction for government and mining facilities.</p>
+            </div>
+
+            <div class="p-4 service-card text-center">
+              <i class="bi bi-bucket display-4 mb-3"></i>
+              <h4 class="mb-3">Industrial Cleaning</h4>
+              <p>Site cleaning, plant hygiene and shutdown clean-ups adhering to safety standards.</p>
+            </div>
+
+            <div class="p-4 service-card text-center">
+              <i class="bi bi-lightning-charge display-4 mb-3"></i>
+              <h4 class="mb-3">Electrical, Mechanical &amp; Ventilation Components</h4>
+              <p>Supply of electrical gear, mechanical parts &amp; ventilation engineering components.</p>
+            </div>
+
+            <div class="p-4 service-card text-center">
+              <i class="bi bi-gear-wide-connected display-4 mb-3"></i>
+              <h4 class="mb-3">Fabricated Plant Equipment</h4>
+              <p>Fabrication and delivery of custom plant equipment and accessories.</p>
+            </div>
+
+            <div class="p-4 service-card text-center">
+              <i class="bi bi-box-seam display-4 mb-3"></i>
+              <h4 class="mb-3">Industrial Supplies</h4>
+              <p>Consumables and equipment sourcing to keep operations running efficiently.</p>
+            </div>
+
+            <div class="p-4 service-card text-center">
+              <i class="bi bi-link-45deg display-4 mb-3"></i>
+              <h4 class="mb-3">Conveyor Belting &amp; Splicing</h4>
+              <p>Reliable splicing &amp; lagging services for materials handling lines.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div id="team" class="container py-5">
+    <div class="text-center">
+      <h6 class="text-secondary text-uppercase">Our Team</h6>
+      <h1 class="mb-4">People Behind BluPrint</h1>
+      <p class="mb-5">Hands-on leadership with mining &amp; construction experience and a safety-first mindset.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Member 1 -->
+      <div class="col-sm-6 col-lg-4">
+        <div class="card border-0 shadow h-100">
+          <img src="Mzwandile.jpg" class="card-img-top team-photo" alt="Mzwandile Mavuso">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Mzwandile Mavuso</h5>
+            <p class="text-secondary small mb-2">Chief Executive Officer</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-secondary" href="tel:27737552038" title="Call Mzwandile"><i class="bi bi-telephone"></i></a>
+              <a class="btn btn-sm btn-accent" href="mailto:mavusom@bluprintafriqueholdings.co.za" title="Email Mzwandile"><i class="bi bi-envelope"></i></a>
+              <a class="btn btn-sm btn-secondary" href="https://www.linkedin.com/in/mzwandile-e-mavuso-b0a0681b2?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" title="LinkedIn (send link to update)"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="col-sm-6 col-lg-4">
+        <div class="card border-0 shadow h-100">
+          <img src="Mary.jpg" class="card-img-top team-photo" alt="Mary Chilufya Mutuna">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Mary Chilufya Mutuna</h5>
+            <p class="text-secondary small mb-2">Chief Financial Officer</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-accent" href="mailto:marymutuna@bluprintafriqueholdings.co.za" title="Email Mary"><i class="bi bi-envelope"></i></a>
+              <a class="btn btn-sm btn-secondary" href="https://www.linkedin.com/in/mary-c-mutuna-b155822a9?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" title="LinkedIn (send link to update)"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="col-sm-6 col-lg-4">
+        <div class="card border-0 shadow h-100">
+          <img src="Glen Fisher.jpg" class="card-img-top team-photo" alt="Glen Fisher">
+          <div class="card-body">
+            <h5 class="card-title mb-1">Glen Fisher</h5>
+            <p class="text-secondary small mb-2">Chief Operating Officer</p>
+            <div class="d-flex gap-2">
+              <a class="btn btn-sm btn-accent" href="mailto:fisherg@bluprintafriqueholdings.co.za" title="Email Glen"><i class="bi bi-envelope"></i></a>
+              <a class="btn btn-sm btn-secondary" href="https://www.linkedin.com/in/glenross-fisher-7a7602323?trk%3Dcontact-info&utm_source=igadl,igatpdl,sh/x/gs/m2/5&utm_campaign=share-sdl-iga-3p" title="LinkedIn (send link to update)"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Team 4 removed -->
+    </div>
+  </div>
+
+  <!-- Clients Logos (moving right to left) -->
+  <section id="clients" class="clients-strip">
+    <div class="container py-4">
+      <h2 class="text-center mb-0">Our Client</h2>
+    </div>
+    <div class="container-fluid">
+      <div class="clients-track">
+        <img src="samancor.jpg" alt="Samancor Chrome logo">
+        <img src="de beers.png" alt="De Beers logo">
+        <img src="AngloA.png" alt="Anglo American logo">
+        <img src="R.png" alt="Valterra Platinum logo">
+        <img src="valt.png" alt="Exxaro Resources logo">
+        <img src="Seriti.png" alt="Seriti Mine ZA logo">
+        <img src="SBSW_BIG-33af54af.png" alt="Sibanye Stillwater (to update) logo">
+
+        <!-- duplicated set for seamless scroll -->
+        <img src="samancor.jpg" alt="Samancor Chrome logo">
+        <img src="de beers.png" alt="De Beers logo">
+        <img src="AngloA.png" alt="Anglo American logo">
+        <img src="R.png" alt="Valterra Platinum logo">
+        <img src="valt.png" alt="Exxaro Resources logo">
+        <img src="Seriti.png" alt="Seriti Mine ZA logo">
+        <img src="SBSW_BIG-33af54af.png" alt="Sibanye Stillwater (to update) logo">
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <div id="contact" class="container-fluid text-light footer pt-5 mt-5">
+    <div class="container py-5">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <h4 class="text-light mb-4">Address</h4>
+          <p class="mb-2"><i class="bi bi-geo-alt me-2"></i>Thabazimbi, Limpopo, 0380</p>
+          <p class="mb-2"><i class="bi bi-telephone me-2"></i>073 755 2038</p>
+          <p class="mb-2"><i class="bi bi-envelope me-2"></i>admin@bluprintafriqueholdings.co.za</p>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <h4 class="text-light mb-4">Operating Objectives</h4>
+          <p class="small mb-0">
+            Expand operations across South Africa &amp; the Southern African Development Community (SADC),
+            building solid, economically advantageous relationships for the betterment of Africa as a whole.
+          </p>
+        </div>
+        <div class="col-lg-4 col-md-12">
+          <h4 class="text-light mb-4">Why Choose Us</h4>
+          <p class="small mb-3">Quality services delivered in a timely manner to satisfy client needs and requirements.</p>
+          <p class="small mb-0">Youth development through skills transformation is prioritized by our team.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#home" class="btn btn-lg btn-primary btn-lg-square rounded-0 back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/waypoints/4.0.1/jquery.waypoints.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Counter-Up/1.0.0/jquery.counterup.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <script>
+    $(function () {
+      new WOW().init();
+      $(window).scroll(function () {
+        if ($(this).scrollTop() > 90) $('.nav-bar').addClass('sticky-top shadow');
+        else $('.nav-bar').removeClass('sticky-top shadow');
+      });
+
+      $('.back-to-top').click(function () {
+        $('html, body').animate({ scrollTop: 0 }, 800);
+        return false;
+      });
+
+      $(".header-carousel").owlCarousel({
+        items: 1, loop: true, autoplay: true, autoplayTimeout: 4200, smartSpeed: 900, nav: true, dots: true,
+        navText: ['<i class="bi bi-chevron-left"></i>', '<i class="bi bi-chevron-right"></i>']
+      });
+      $(".service-carousel").owlCarousel({
+        autoplay: true, smartSpeed: 900, center: true, margin: 24, dots: true, loop: true, nav: false,
+        responsive: { 0: { items: 1 }, 576: { items: 2 }, 768: { items: 3 }, 992: { items: 2 }, 1200: { items: 3 } }
+      });
+    });
+  </script>
+</body>
+</html>
